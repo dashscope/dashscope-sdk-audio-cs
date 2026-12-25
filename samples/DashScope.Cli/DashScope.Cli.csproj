@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <!-- 本机若只装了更高版本运行时，net8.0 产物仍可 roll-forward 运行 -->
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>DashScope.Samples</RootNamespace>
+    <AssemblyName>DashScope.Cli</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 示例工程只随 release 包以源码形式交付，绝不产出 nupkg：
+         它是 Exe，被打进 lib/ 会变成一个可被误安装的伪库包 -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/DashScope/DashScope.csproj" />
+  </ItemGroup>
+
+</Project>

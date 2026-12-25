@@ -1,0 +1,24 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.DS_Store
+
+# dotnet 产物与本地临时物
+*.nupkg
+TestResults/
+*.binlog
+artifacts/
+.env
+
+# release 脚本产物
+dist/
+
+# 本地脚本与 demo 直接跑出的音频产物不入库
+.work/
+*.pcm
+*.wav
+
+# 本地参考文档目录（外部材料，不随仓库分发）
+公有云百炼文档HarmonyOS端/

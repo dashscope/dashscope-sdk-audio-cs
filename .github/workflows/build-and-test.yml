@@ -1,0 +1,27 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  offline-self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Release build (net8.0 + net10.0, warnings are errors)
+        run: dotnet build -c Release --no-incremental -warnaserror --nologo -v q
+      - name: Offline self-check (no network, no API key required)
+        run: dotnet test -c Release --no-build --nologo -v q
+      - name: Compile every usage.md sample against the built dll
+        run: |
+          python3 scripts/usage_samples.py \
+            --usage-md usage.md \
+            --dll src/DashScope/bin/Release/net8.0/DashScope.dll \
+            --tfm net8.0

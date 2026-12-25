@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net8.0 为兼容下限（LTS），net10.0 为当前；纯 BCL 实现，无 #if 分支 -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <RootNamespace>DashScope</RootNamespace>
+    <AssemblyName>DashScope</AssemblyName>
+    <!-- 包 id 对齐 dashscope GitHub 组织（与 PHP/Ruby 端公开口径一致：composer
+         dashscope/dashscope-sdk-audio-php、gem dashscope）；程序集名与命名空间仍是
+         DashScope，改包名不动客户代码（using DashScope; 照旧），要改的只有 PackageReference 一行 -->
+    <PackageId>DashScope.Audio</PackageId>
+    <Version>1.2.0</Version>
+    <Authors>Bailian Voice Team</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/dashscope/dashscope-sdk-audio-cs</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dashscope/dashscope-sdk-audio-cs.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dashscope;bailian;model-studio;asr;tts;speech;realtime</PackageTags>
+    <Description>阿里云百炼(DashScope)语音服务原生 C# SDK：实时语音识别、流式语音合成、录音文件转写、Qwen 实时语音对话、全双工语音会话（Live）与实时翻译。纯托管实现，直接走 WebSocket/HTTPS 协议，不依赖任何原生库。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DashScope.Tests" />
+  </ItemGroup>
+
+</Project>
